@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Detay | Movie Talk</title>
+    <link rel="stylesheet" href="filmDetay.css">
+    <script src="https://kit.fontawesome.com/b0a9ffe74b.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="owl/owl.carousel.min.css">
+    <link rel="stylesheet" href="owl/owl.theme.default.min.css">
+</head>
+
+<body>
+
+    <section id="menu">
+        <div id="logo">
+            <a href="index.html">
+                <img src="img/MovıeTalk.png" alt="Movie Talk">
+            </a>
+        </div>
+        <nav id="nav1">
+            <a href="index.html"><i class="fas fa-home ikon"></i>Anasayfa</a>
+            <a href="filmler.html"><i class="fa-solid fa-clapperboard ikon"></i>Filmler</a>
+            <a href="kategoriler.html"><i class="fa-solid fa-filter ikon"></i>Kategoriler</a>
+            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i>Hakkımızda</a>
+            <a href="iletisim.html"><i class="fa-solid fa-address-book ikon"></i>İletişim</a>
+            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i>Admin Girişi</a>
+        </nav>
+    </section>
+
+    <section id="film-detay">
+        <div class="film-detail-container">
+            <div class="film-poster">
+                <img src="https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg" alt="Esaretin Bedeli" class="poster-img">
+            </div>
+
+            <div class="film-details">
+                <h1>Esaretin Bedeli</h1>
+                <p><strong>Tür:</strong> Dram</p>
+                <p><strong>Yönetmen:</strong> Frank Darabont</p>
+                <p><strong>Film Açıklaması:</strong> 1994 yapımı Amerikan dram filmidir. Stephen King'in Rita Hayworth ve Shawshank'in Kefareti adlı novellasından uyarlanmıştır. Film, masumiyetini iddia etmesine rağmen karısını ve sevgilisini öldürmekten ömür boyu hapse mahkûm edilen bankacı Andy Dufresne'in hikayesini anlatır.</p>
+
+                <div class="comment-section">
+                    <h2>Yorum Yap</h2>
+                    <form> <p>Değerlendirme:</p>
+                        <div class="rating-input">
+                            <label> <input type="radio" name="oylama" value="1" required> <i class="fas fa-star"></i> </label>
+                            <label> <input type="radio" name="oylama" value="2" required> <i class="fas fa-star"></i> </label>
+                            <label> <input type="radio" name="oylama" value="3" required> <i class="fas fa-star"></i> </label>
+                            <label> <input type="radio" name="oylama" value="4" required> <i class="fas fa-star"></i> </label>
+                            <label> <input type="radio" name="oylama" value="5" required> <i class="fas fa-star"></i> </label>
+                        </div>
+
+                        <p>Ad Soyad:</p>
+                        <input name="adsoyad" placeholder="Adınızı soyadınızı giriniz..." required id="text-field">
+
+                        <p>Yorumunuz:</p>
+                        <textarea name="yorum" placeholder="Yorumunuzu buraya yazın..." required></textarea>
+
+                        <button type="button">Yorum Gönder</button> </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class='yorumlar-liste'>
+        <h2>Yapılan Yorumlar</h2>
+        
+        <div class='yorum'>
+            <p><strong>Oy:</strong> 
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+            </p>
+            <p><strong>Ad Soyad:</strong> Ayşe Yılmaz</p>
+            <p><strong>Yorum:</strong> Tek kelimeyle bir başyapıt. Kesinlikle izlenmeli.</p>
+        </div>
+
+        <div class='yorum'>
+            <p><strong>Oy:</strong> 
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gold;'></i>
+                <i class='fas fa-star' style='color: gray;'></i>
+            </p>
+            <p><strong>Ad Soyad:</strong> Mehmet Öztürk</p>
+            <p><strong>Yorum:</strong> Güzel bir filmdi ama bence biraz abartılıyor. Yine de oyunculuklar çok iyi.</p>
+        </div>
+
+    </div>
+    
+
+</body>
+
+</html>

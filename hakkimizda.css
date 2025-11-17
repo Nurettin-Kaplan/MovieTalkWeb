@@ -1,0 +1,171 @@
+/*genel sayfa css kodları bitimi */
+*{      
+    box-sizing: border-box;
+    
+}
+
+body{
+    background-color: rgb(28, 28, 28);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+#menu{
+    height: 80px;
+    background-color: rgb(140, 6, 6);
+    padding: 0 20px;
+}
+
+#logo{
+    
+    float: left;
+}
+
+#logo img {
+    height: 80px; /* Logo yüksekliğini navbar ile uyumlu hale getirir */
+}
+
+nav{
+    float: right;
+    line-height: 80px;
+}
+
+nav a:link{
+    text-decoration: none;
+    margin-right: 25px;
+    color: white;
+}
+
+nav a:hover{
+    border-bottom: 2px solid;
+}
+
+nav a:visited{
+    text-decoration: none;
+    margin-right: 25px;
+    color: white;
+}
+
+.ikon{
+    margin-right: 7px;
+    font-size: 16px;
+}
+/*genel sayfa css kodları bitimi */
+
+#hakkimizda{
+    background-color: rgb(28, 28, 28);
+    padding: 50px;
+    text-align: center;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+h3{
+    font-size: 53px;
+    color: rgb(140, 6, 6);
+    text-shadow: 0px 1px 1px black;
+    font-weight: 600;
+}
+
+.koleksiyonBasligi{
+    font-size: 53px;
+    color: rgb(140, 6, 6);
+    text-shadow: 0px 1px 1px black;
+    font-weight: 600;
+    text-align: left;
+}
+
+.container{
+    width: 1200px;
+    height: auto;
+    margin: auto;
+}
+
+#sol{
+    float: left;
+    border-right: 3px solid white;
+    font-size: 30px;
+    width: 400px;
+    color: white;
+}
+#h5Sol{
+    line-height: 1.6;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+#h5Sol, #sag{
+    margin: 0;
+    padding: 0;
+    margin-top: 20px;
+}
+
+span{
+    font-size: 50px;
+    margin-right: 7px;
+    line-height: 42px;
+    color: white;
+    font-weight: 600;
+    float: left;
+}
+
+#sag{
+    float:right;
+    width: 750px;
+    color: rgba(255, 255, 255, 0.69);
+    text-align: left;
+    letter-spacing: 1px;
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 100;
+}
+
+.img-fluid{
+    max-width: 100%;
+}
+
+.mt100{
+    margin-top: 100px;
+}
+
+#pSon{
+    color: rgba(255, 255, 255, 0.69);
+    letter-spacing: 1px;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    font-weight: 100;
+}
+/*hakkımızda css kodları bitimi */
+
+#copyright{
+    color: white;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+#up{
+    color: white;
+    border: 1px solid white;
+    border-radius: 50%;
+    font-size: 15px;
+    padding: 7px 12px;
+    margin-top: 20px;
+}
+
+/*iletisim css kodları bitimi*/
+
+.social{
+    color: white;
+    border: 1px solid white;
+    padding:10px;
+    width: 50px;
+    border-radius: 5px;
+    margin: 5px 10px;
+}
+
+.social:hover{
+    background-color: rgb(28, 28, 28);
+}

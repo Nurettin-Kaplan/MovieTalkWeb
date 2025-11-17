@@ -1,0 +1,154 @@
+/*genel sayfa css kodları bitimi */
+*{      
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(28, 28, 28);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+#menu{
+    height: 80px;
+    background-color: rgb(140, 6, 6);
+    padding: 0 20px;
+}
+
+#logo{
+    
+    float: left;
+}
+
+#logo img {
+    height: 80px; /* Logo yüksekliğini navbar ile uyumlu hale getirir */
+}
+
+nav{
+    float: right;
+    line-height: 80px;
+}
+
+nav a:link{
+    text-decoration: none;
+    margin-right: 25px;
+    color: white;
+}
+
+nav a:hover{
+    border-bottom: 2px solid;
+}
+
+nav a:visited{
+    text-decoration: none;
+    margin-right: 25px;
+    color: white;
+}
+
+.ikon{
+    margin-right: 7px;
+    font-size: 16px;
+}
+/*genel sayfa css kodları bitimi */
+
+#panelsection{
+  background-size: cover;
+  padding: 50px;
+  height: auto;
+  text-align: center;
+}
+
+.input-container {
+  color: white;
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.icon {
+  padding: 10px;
+  background: rgb(140, 6, 6);
+  color: white;
+  min-width: 50px;
+  text-align: center;
+}
+
+.input-field {
+  font-size: 15px;
+  color: rgb(0, 0, 0);
+  width: 100%;
+  padding: 10px;
+  outline: none;
+}
+
+.input-field:focus {
+  border: 2px solid rgb(140, 6, 6);
+}
+
+.btn {
+  background-color: rgb(140, 6, 6);
+  color: white;
+  padding: 15px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.btn:hover {
+  opacity: 1;
+}
+
+#baslik{
+    color: white;
+    text-align: center;
+}
+
+#copyright{
+  color: rgb(126, 110, 110);
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+#up{
+  color: white;
+  border: 1px solid white;
+  border-radius: 50%;
+  font-size: 15px;
+  padding: 7px 12px;
+  margin-top: 20px;
+}
+
+/*iletisim css kodları bitimi*/
+
+.social{
+  color: white;
+  border: 1px solid white;
+  padding:10px;
+  width: 50px;
+  border-radius: 5px;
+  margin: 5px 10px;
+}
+
+.social:hover{
+  background-color: rgb(140, 6, 6);
+}
+
+.footer{
+  position:absolute;
+  bottom: 0;
+  right: 0;
+  left :0;
+  text-align: center;
+  padding : 15px;
+  background : #000000;
+  font-size : 19px
+}
+
+.container{
+  width: 1200px;
+  height: auto;
+  margin: auto;
+}
