@@ -12,15 +12,15 @@
 </head>
 <body>
 
-    <section id = "menu" >
-        <div id= "logo"><a href="index.html"><img src="img/MovıeTalk.png" alt="Movie Talk"></a></div>
+    <section id="menu">
+        <div id="logo"><a href="index.html"><img src="img/MovıeTalk.png" alt="Movie Talk"></a></div>
         <nav id="nav1">
             <a href="index.html"><i class="fas fa-home ikon"></i>Anasayfa</a>
             <a href="filmler.html"><i class="fa-solid fa-clapperboard ikon"></i>Filmler</a>
             <a href="kategoriler.html"><i class="fa-solid fa-filter ikon"></i>Kategoriler</a>
-            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i></i>Hakkımızda</a>
+            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i>Hakkımızda</a>
             <a href="iletisim.html"><i class="fa-solid fa-address-book ikon"></i>İletişim</a>
-            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i></i>Admin Girişi</a>
+            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i>Admin Girişi</a>
         </nav>
         <nav id="nav2"></nav>
     </section>
@@ -29,7 +29,7 @@
         <div class="container">
             <h3 id="h3iletisim">İletişim</h3>
         
-            <form> 
+            <form id="iletisimForm">
 
             <div id="iletisimopak">
 
@@ -45,7 +45,7 @@
 
                     <textarea name="mesaj" id="" cols="30" placeholder="Mesaj Giriniz" rows="10" required class="form-control"></textarea>
 
-                    <input type="button" value="Gönder" class="btn">
+                    <input type="submit" value="Gönder" class="btn">
                 </div>
 
                 <div id="adres">
@@ -74,5 +74,19 @@
         </div>
 
     </section>
+
+    <script>
+        document.getElementById('iletisimForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Sayfanın yenilenmesini engeller
+
+            // Burada form verilerini alıp bir yere gönderme simülasyonu yapıyoruz.
+            // Gerçek bir backend olmadığı için sadece kullanıcıya bilgi veriyoruz.
+            
+            alert('Mesajınız başarı ile gönderilmiştir');
+            
+            // Formu temizle
+            this.reset();
+        });
+    </script>
 </body>
 </html>

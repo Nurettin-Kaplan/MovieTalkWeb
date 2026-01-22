@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,46 +31,76 @@
     <br>
 
     <div class="container">
-        <div class="category-list">
+        <div class="category-list" id="categoryListContainer">
             <h2>Kategoriler</h2>
-            <a href='kategoriler.html'>Aksiyon</a>
-            <a href='kategoriler.html'>Dram</a>
-            <a href='kategoriler.html'>Komedi</a>
-            <a href='kategoriler.html'>Bilim Kurgu</a>
-            <a href='kategoriler.html'>Macera</a>
-        </div>
-
-        <div class="film-container">
-            <div class='film-card'>
-                <a href='filmDetay.html'>
-                    <img src='https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg' alt='Esaretin Bedeli'>
-                    <div class='film-title'>Esaretin Bedeli</div>
-                </a>
-            </div>
-    
-            <div class='film-card'>
-                <a href='filmDetay.html'>
-                    <img src='https://upload.wikimedia.org/wikipedia/tr/9/94/Ba%C5%9Flang%C4%B1%C3%A7.jpg' alt='Başlangıç'>
-                    <div class='film-title'>Başlangıç</div>
-                </a>
-            </div>
-    
-            <div class='film-card'>
-                <a href='filmDetay.html'>
-                    <img src='https://upload.wikimedia.org/wikipedia/tr/4/4d/Kara_%C5%9E%C3%B6valye_TR_film_afi%C5%9Fi.jpg' alt='Kara Şövalye'>
-                    <div class='film-title'>Kara Şövalye</div>
-                </a>
-            </div>
-    
-            <div class='film-card'>
-                <a href='filmDetay.html'>
-                    <img src='https://upload.wikimedia.org/wikipedia/tr/3/36/Matrix-film.jpg' alt='Matrix'>
-                    <div class='film-title'>Matrix</div>
-                </a>
             </div>
 
+        <div class="film-container" id="filmListContainer">
+            <p>Lütfen sol taraftan bir kategori seçin.</p>
         </div>
     </div>
 
+    <script>
+        // 1. Sanal Veritabanı (Filmler Listesi)
+        // Index.html'deki verilere dayanarak oluşturulmuştur.
+        const filmler = [
+            { id: 1, ad: "Esaretin Bedeli", tur: "Dram", poster: "https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg" },
+            { id: 2, ad: "Başlangıç", tur: "Bilim Kurgu", poster: "https://upload.wikimedia.org/wikipedia/tr/9/94/Ba%C5%9Flang%C4%B1%C3%A7.jpg" },
+            { id: 3, ad: "Karantina", tur: "Korku", poster: "https://upload.wikimedia.org/wikipedia/en/b/bd/Quarantineposter.jpg" },
+            { id: 4, ad: "Kara Şövalye", tur: "Aksiyon", poster: "https://upload.wikimedia.org/wikipedia/tr/4/4d/Kara_%C5%9E%C3%B6valye_TR_film_afi%C5%9Fi.jpg" },
+            { id: 5, ad: "Matrix", tur: "Bilim Kurgu", poster: "https://upload.wikimedia.org/wikipedia/tr/3/36/Matrix-film.jpg" },
+            { id: 6, ad: "Dövüş Kulübü", tur: "Dram", poster: "https://upload.wikimedia.org/wikipedia/tr/a/ab/D%C3%B6v%C3%BC%C5%9F_Kul%C3%BCb%C3%BC_film_afi%C5%9Fi.jpg" },
+            { id: 7, ad: "Hızlı ve Öfkeli: Tokyo Yarışı", tur: "Aksiyon", poster: "https://upload.wikimedia.org/wikipedia/en/4/4f/Poster_-_Fast_and_Furious_Tokyo_Drift.jpg" },
+            { id: 8, ad: "Sosyal Ağ", tur: "Biyografi", poster: "https://upload.wikimedia.org/wikipedia/tr/0/09/Sosyal_A%C4%9F_%28afi%C5%9F%29.jpg" },
+            { id: 9, ad: "Yenilmezler", tur: "Fantastik", poster: "https://upload.wikimedia.org/wikipedia/tr/f/f9/TheAvengers2012Poster.jpg" },
+            { id: 10, ad: "Yıldızlararası", tur: "Bilim Kurgu", poster: "https://upload.wikimedia.org/wikipedia/tr/b/bc/Interstellar_film_poster.jpg" }
+        ];
+
+        // 2. Kategorileri Listeleme (PHP'deki DISTINCT mantığı)
+        const categoryContainer = document.getElementById('categoryListContainer');
+        
+        // Filmlerden türleri çek ve benzersiz (unique) yap
+        const turler = [...new Set(filmler.map(film => film.tur))];
+
+        turler.forEach(tur => {
+            const link = document.createElement('a');
+            // Sayfayı yenileyerek URL parametresi ekler (PHP mantığına sadık kalmak için)
+            link.href = `kategoriler.html?kategori=${encodeURIComponent(tur)}`;
+            link.textContent = tur;
+            categoryContainer.appendChild(link);
+        });
+
+        // 3. Seçilen Kategoriyi URL'den Alma ve Filmleri Listeleme
+        const urlParams = new URLSearchParams(window.location.search);
+        const secilenKategori = urlParams.get('kategori');
+        const filmContainer = document.getElementById('filmListContainer');
+
+        if (secilenKategori) {
+            // Kategorisi eşleşen filmleri bul
+            const filtrelenmisFilmler = filmler.filter(film => film.tur === secilenKategori);
+
+            if (filtrelenmisFilmler.length > 0) {
+                filmContainer.innerHTML = ""; // Önceki içeriği temizle
+                
+                filtrelenmisFilmler.forEach(film => {
+                    const cardHTML = `
+                        <div class='film-card'>
+                            <a href='filmDetay.html?id=${film.id}'>
+                                <img src='${film.poster}' alt='${film.ad}'>
+                                <div class='film-title'>${film.ad}</div>
+                            </a>
+                        </div>
+                    `;
+                    filmContainer.innerHTML += cardHTML;
+                });
+            } else {
+                filmContainer.innerHTML = "<p>Bu kategoride film bulunmamaktadır.</p>";
+            }
+        } else {
+            // Eğer kategori seçilmediyse tüm filmleri göstermek yerine uyarı verir (Orijinal koddaki gibi)
+            filmContainer.innerHTML = "<p>Lütfen bir kategori seçin.</p>";
+        }
+
+    </script>
 </body>
 </html>

@@ -357,3 +357,68 @@ input[type="submit"]{
 }
 
 /*iletisim css kodları bitimi*/
+
+/* Ekran genişliği 1200px'den küçükse bu kurallar devreye girer */
+@media screen and (max-width: 1200px) {
+    
+    /* Konteynerları sabit genişlikten esnek genişliğe çevir */
+    .container, #icerik, #hakkimizda .container, #iletisim .container, #panelsection .container {
+        width: 100% !important; /* Genişliği ekrana yay */
+        padding: 0 20px; /* Kenarlardan biraz boşluk bırak */
+    }
+
+    /* Yan yana duran sütunları alt alta indir */
+    #sol, #sag, #solform, #sagform, .sutun-sol-sag, .sutun, #formgroup, #adres, .category-list {
+        width: 100% !important; /* Tam genişlik */
+        float: none !important; /* Yan yana dizilmeyi iptal et */
+        display: block;
+        margin-bottom: 20px;
+        height: auto !important; /* Sabit yüksekliği iptal et */
+    }
+
+    /* Menü Çubuğu Düzenlemesi */
+    #menu {
+        height: auto; /* Yüksekliği otomatiğe al */
+        padding: 10px;
+        text-align: center;
+    }
+
+    #logo {
+        float: none;
+        display: block;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    nav {
+        float: none;
+        display: block;
+        line-height: 40px; /* Satır aralığını düzelt */
+    }
+
+    nav a {
+        display: block; /* Linkleri alt alta diz (Mobilde tıklaması kolay olsun) */
+        margin: 5px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Film Kartlarını Ortalama */
+    .film-container {
+        justify-content: center;
+    }
+
+    /* İletişim Formu Düzeltmeleri */
+    #iletisimopak {
+        height: auto !important;
+    }
+
+    /* Kategoriler Sayfası Özel */
+    .container {
+        flex-direction: column; /* Flex yapıları alt alta çevir */
+    }
+    
+    .category-list {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+}

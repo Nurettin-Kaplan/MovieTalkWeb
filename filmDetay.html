@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
     <meta charset="UTF-8">
@@ -33,69 +33,200 @@
     <section id="film-detay">
         <div class="film-detail-container">
             <div class="film-poster">
-                <img src="https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg" alt="Esaretin Bedeli" class="poster-img">
+                <img src="" alt="" class="poster-img" id="filmPoster">
             </div>
 
             <div class="film-details">
-                <h1>Esaretin Bedeli</h1>
-                <p><strong>Tür:</strong> Dram</p>
-                <p><strong>Yönetmen:</strong> Frank Darabont</p>
-                <p><strong>Film Açıklaması:</strong> 1994 yapımı Amerikan dram filmidir. Stephen King'in Rita Hayworth ve Shawshank'in Kefareti adlı novellasından uyarlanmıştır. Film, masumiyetini iddia etmesine rağmen karısını ve sevgilisini öldürmekten ömür boyu hapse mahkûm edilen bankacı Andy Dufresne'in hikayesini anlatır.</p>
+                <h1 id="filmTitle">Yükleniyor...</h1>
+                <p><strong>Tür:</strong> <span id="filmGenre"></span></p>
+                <p><strong>Yönetmen:</strong> <span id="filmDirector"></span></p>
+                <p><strong>Film Açıklaması:</strong> <span id="filmDesc"></span></p>
 
                 <div class="comment-section">
                     <h2>Yorum Yap</h2>
-                    <form> <p>Değerlendirme:</p>
-                        <div class="rating-input">
-                            <label> <input type="radio" name="oylama" value="1" required> <i class="fas fa-star"></i> </label>
-                            <label> <input type="radio" name="oylama" value="2" required> <i class="fas fa-star"></i> </label>
-                            <label> <input type="radio" name="oylama" value="3" required> <i class="fas fa-star"></i> </label>
-                            <label> <input type="radio" name="oylama" value="4" required> <i class="fas fa-star"></i> </label>
-                            <label> <input type="radio" name="oylama" value="5" required> <i class="fas fa-star"></i> </label>
+                    <form id="commentForm">
+                        <input type="hidden" id="filmIdInput">
+
+                        <p>Değerlendirme:</p>
+                        <div class="rating-input" id="starContainer">
+                            <label>
+                                <input type="radio" name="oylama" value="1" required>
+                                <i class="fas fa-star"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="oylama" value="2">
+                                <i class="fas fa-star"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="oylama" value="3">
+                                <i class="fas fa-star"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="oylama" value="4">
+                                <i class="fas fa-star"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="oylama" value="5">
+                                <i class="fas fa-star"></i>
+                            </label>
                         </div>
 
                         <p>Ad Soyad:</p>
-                        <input name="adsoyad" placeholder="Adınızı soyadınızı giriniz..." required id="text-field">
+                        <input name="adsoyad" id="commentName" placeholder="Adınızı soyadınızı giriniz..." required class="form-control">
 
                         <p>Yorumunuz:</p>
-                        <textarea name="yorum" placeholder="Yorumunuzu buraya yazın..." required></textarea>
+                        <textarea name="yorum" id="commentText" placeholder="Yorumunuzu buraya yazın..." required rows="4"></textarea>
 
-                        <button type="button">Yorum Gönder</button> </form>
-
+                        <button type="submit">Yorum Gönder</button>
+                    </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class='yorumlar-liste'>
+    <div class="yorumlar-liste" id="commentsContainer" style="display:none;">
         <h2>Yapılan Yorumlar</h2>
-        
-        <div class='yorum'>
-            <p><strong>Oy:</strong> 
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-            </p>
-            <p><strong>Ad Soyad:</strong> Ayşe Yılmaz</p>
-            <p><strong>Yorum:</strong> Tek kelimeyle bir başyapıt. Kesinlikle izlenmeli.</p>
-        </div>
-
-        <div class='yorum'>
-            <p><strong>Oy:</strong> 
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gold;'></i>
-                <i class='fas fa-star' style='color: gray;'></i>
-            </p>
-            <p><strong>Ad Soyad:</strong> Mehmet Öztürk</p>
-            <p><strong>Yorum:</strong> Güzel bir filmdi ama bence biraz abartılıyor. Yine de oyunculuklar çok iyi.</p>
-        </div>
-
+        <div id="commentsList">
+            </div>
     </div>
     
+    <div id="noComments" class="yorumlar-liste" style="display:none; text-align:center;">
+        <p>Bu film için henüz yorum yapılmamış.</p>
+    </div>
 
+    <script>
+        // 1. GENİŞLETİLMİŞ SANAL VERİTABANI
+        const filmler = [
+            { id: 1, ad: "Esaretin Bedeli", tur: "Dram", yonetmen: "Frank Darabont", aciklama: "Andy Dufresne, karısını ve onun sevgilisini öldürmek suçuyla yargılanır ve ömür boyu hapse mahkum edilir.", poster: "https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg" },
+            { id: 2, ad: "Başlangıç", tur: "Bilim Kurgu", yonetmen: "Christopher Nolan", aciklama: "Dom Cobb, çok yetenekli bir hırsızdır. Uzmanlık alanı, zihnin en savunmasız olduğu rüya anında, bilinçaltının derinliklerindeki değerli sırları çalmaktır.", poster: "https://upload.wikimedia.org/wikipedia/tr/9/94/Ba%C5%9Flang%C4%B1%C3%A7.jpg" },
+            { id: 3, ad: "Karantina", tur: "Korku", yonetmen: "John Erick Dowdle", aciklama: "Bir televizyon muhabiri ve kameramanı, itfaiyecilerle birlikte rutin bir gece vardiyasını çekerken kendilerini karantinaya alınmış bir binada bulurlar.", poster: "https://upload.wikimedia.org/wikipedia/en/b/bd/Quarantineposter.jpg" },
+            { id: 4, ad: "Kara Şövalye", tur: "Aksiyon", yonetmen: "Christopher Nolan", aciklama: "Batman, Teğmen Jim Gordon ve Savcı Harvey Dent ile bir araya gelerek Gotham sokaklarını saran suç örgütlerine karşı savaş açar.", poster: "https://upload.wikimedia.org/wikipedia/tr/4/4d/Kara_%C5%9E%C3%B6valye_TR_film_afi%C5%9Fi.jpg" },
+            { id: 5, ad: "Matrix", tur: "Bilim Kurgu", yonetmen: "Lana Wachowski", aciklama: "Bir bilgisayar korsanı olan Neo, hayatının aslında bir simülasyon olduğunu keşfeder.", poster: "https://upload.wikimedia.org/wikipedia/tr/3/36/Matrix-film.jpg" },
+            { id: 6, ad: "Dövüş Kulübü", tur: "Dram", yonetmen: "David Fincher", aciklama: "Uykusuzluk çeken bir ofis çalışanı ile karizmatik bir sabun üreticisi, yeraltı bir dövüş kulübü kurarlar.", poster: "https://upload.wikimedia.org/wikipedia/tr/a/ab/D%C3%B6v%C3%BC%C5%9F_Kul%C3%BCb%C3%BC_film_afi%C5%9Fi.jpg" },
+            { id: 7, ad: "Hızlı ve Öfkeli: Tokyo Yarışı", tur: "Aksiyon", yonetmen: "Justin Lin", aciklama: "Sean Boswell, hapis cezasından kaçmak için babasının yanına Tokyo'ya gider ve orada drift yarışları dünyasına girer.", poster: "https://upload.wikimedia.org/wikipedia/en/4/4f/Poster_-_Fast_and_Furious_Tokyo_Drift.jpg" },
+            { id: 8, ad: "Sosyal Ağ", tur: "Biyografi", yonetmen: "David Fincher", aciklama: "Harvard öğrencisi Mark Zuckerberg'in Facebook'u kurma sürecini ve ardından gelen yasal savaşları konu alır.", poster: "https://upload.wikimedia.org/wikipedia/tr/0/09/Sosyal_A%C4%9F_%28afi%C5%9F%29.jpg" },
+            { id: 9, ad: "Yenilmezler", tur: "Fantastik", yonetmen: "Joss Whedon", aciklama: "Nick Fury, dünyayı Loki ve uzaylı ordusundan kurtarmak için süper kahramanlardan oluşan bir ekip kurar.", poster: "https://upload.wikimedia.org/wikipedia/tr/f/f9/TheAvengers2012Poster.jpg" },
+            { id: 10, ad: "Yıldızlararası", tur: "Bilim Kurgu", yonetmen: "Christopher Nolan", aciklama: "İnsanlığın sonu yaklaşırken, bir grup astronot yaşanabilir yeni bir gezegen bulmak için solucan deliğinden geçer.", poster: "https://upload.wikimedia.org/wikipedia/tr/b/bc/Interstellar_film_poster.jpg" }
+        ];
+
+        // 2. SAYFA YÜKLENDİĞİNDE ÇALIŞACAK MANTIK
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // URL'den ID'yi al
+            const urlParams = new URLSearchParams(window.location.search);
+            const filmId = parseInt(urlParams.get('id'));
+            
+            const film = filmler.find(f => f.id === filmId);
+
+            if (film) {
+                // Film detaylarını DOM'a yerleştir
+                document.getElementById('filmTitle').textContent = film.ad;
+                document.getElementById('filmGenre').textContent = film.tur;
+                document.getElementById('filmDirector').textContent = film.yonetmen;
+                document.getElementById('filmDesc').textContent = film.aciklama;
+                document.getElementById('filmPoster').src = film.poster;
+                document.getElementById('filmPoster').alt = film.ad;
+                document.getElementById('filmIdInput').value = film.id;
+
+                // Yorumları Listele
+                loadComments(filmId);
+            } else {
+                document.querySelector('.film-detail-container').innerHTML = "<h1>Film bulunamadı!</h1><p>Lütfen filmler sayfasından tekrar seçim yapınız.</p>";
+            }
+
+            // Yıldız Oylama Görsel Efekti
+            const stars = document.querySelectorAll('.rating-input input[type="radio"]');
+            stars.forEach(star => {
+                star.addEventListener('change', function() {
+                    const rating = this.value;
+                    const starIcons = this.parentElement.parentElement.querySelectorAll('i');
+                    starIcons.forEach((icon, index) => {
+                        if (index < rating) {
+                            icon.style.color = 'gold';
+                        } else {
+                            icon.style.color = 'gray';
+                        }
+                    });
+                });
+            });
+
+            // Yorum Formu Gönderimi
+            document.getElementById('commentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('commentName').value;
+                const text = document.getElementById('commentText').value;
+                const rating = document.querySelector('input[name="oylama"]:checked').value;
+                const currentFilmId = parseInt(document.getElementById('filmIdInput').value);
+
+                // Yeni yorum objesi
+                const newComment = {
+                    filmId: currentFilmId,
+                    name: name,
+                    text: text,
+                    rating: parseInt(rating),
+                    date: new Date().toISOString()
+                };
+
+                // LocalStorage'dan mevcut yorumları al
+                let allComments = JSON.parse(localStorage.getItem('movieTalk_comments')) || [];
+                allComments.push(newComment);
+                localStorage.setItem('movieTalk_comments', JSON.stringify(allComments));
+
+                alert('Yorumunuz başarıyla eklendi!');
+                
+                // Formu temizle ve yıldızları sıfırla
+                this.reset();
+                document.querySelectorAll('.rating-input i').forEach(i => i.style.color = 'gray');
+                
+                // Yorumları tekrar yükle
+                loadComments(currentFilmId);
+            });
+        });
+
+        // 3. YORUMLARI YÜKLEME FONKSİYONU
+        function loadComments(filmId) {
+            const commentsContainer = document.getElementById('commentsContainer');
+            const commentsList = document.getElementById('commentsList');
+            const noComments = document.getElementById('noComments');
+
+            // LocalStorage'dan veriyi çek
+            const allComments = JSON.parse(localStorage.getItem('movieTalk_comments')) || [];
+            
+            // Sadece bu filme ait yorumları filtrele (ve sondan başa sırala)
+            const filmComments = allComments.filter(c => c.filmId === filmId).reverse();
+
+            if (filmComments.length > 0) {
+                commentsContainer.style.display = 'block';
+                noComments.style.display = 'none';
+                commentsList.innerHTML = '';
+
+                filmComments.forEach(comment => {
+                    // Yıldızları oluştur
+                    let starsHtml = '';
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= comment.rating) {
+                            starsHtml += `<i class='fas fa-star' style='color: gold;'></i>`;
+                        } else {
+                            starsHtml += `<i class='fas fa-star' style='color: gray;'></i>`;
+                        }
+                    }
+
+                    const commentHtml = `
+                        <div class='yorum'>
+                            <p><strong>Oy:</strong> ${starsHtml}</p>
+                            <p><strong>Ad Soyad:</strong> ${comment.name}</p>
+                            <p><strong>Yorum:</strong> ${comment.text}</p>
+                        </div>
+                    `;
+                    commentsList.innerHTML += commentHtml;
+                });
+            } else {
+                commentsContainer.style.display = 'none';
+                noComments.style.display = 'block';
+            }
+        }
+    </script>
 </body>
 
 </html>

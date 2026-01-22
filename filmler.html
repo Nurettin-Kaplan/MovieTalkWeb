@@ -20,74 +20,75 @@
             <a href="index.html"><i class="fas fa-home ikon"></i>Anasayfa</a>
             <a href="filmler.html"><i class="fa-solid fa-clapperboard ikon"></i>Filmler</a>
             <a href="kategoriler.html"><i class="fa-solid fa-filter ikon"></i>Kategoriler</a>
-            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i></i>Hakkımızda</a>
+            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i>Hakkımızda</a>
             <a href="iletisim.html"><i class="fa-solid fa-address-book ikon"></i>İletişim</a>
-            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i></i>Admin Girişi</a>
+            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i>Admin Girişi</a>
         </nav>
     </section>
     <br>
-    
+    <div class="search-container">
+        <form action="filmler.html" method="GET">
+            <input type="text" id="searchInput" name="arama" placeholder="Film ara..." required>
+            <button type="submit"><i class="fas fa-search"></i> Ara</button>
+        </form>
+    </div>
     <br>
 
-    <div class="film-container">
-        
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg' alt='Esaretin Bedeli'>
-                <div class='film-title'>Esaretin Bedeli</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/9/94/Ba%C5%9Flang%C4%B1%C3%A7.jpg' alt='Başlangıç'>
-                <div class='film-title'>Başlangıç</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/4/4d/Kara_%C5%9E%C3%B6valye_TR_film_afi%C5%9Fi.jpg' alt='Kara Şövalye'>
-                <div class='film-title'>Kara Şövalye</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/3/36/Matrix-film.jpg' alt='Matrix'>
-                <div class='film-title'>Matrix</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/a/ab/D%C3%B6v%C3%BC%C5%9F_Kul%C3%BCb%C3%BC_film_afi%C5%9Fi.jpg' alt='Dövüş Kulübü'>
-                <div class='film-title'>Dövüş Kulübü</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/b/bc/Interstellar_film_poster.jpg' alt='Yıldızlararası'>
-                <div class='film-title'>Yıldızlararası</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/tr/f/f9/TheAvengers2012Poster.jpg' alt='Yenilmezler'>
-                <div class='film-title'>Yenilmezler</div>
-            </a>
-        </div>
-
-        <div class='film-card'>
-            <a href='filmDetay.html'>
-                <img src='https://upload.wikimedia.org/wikipedia/en/b/bd/Quarantineposter.jpg' alt='Karantina'>
-                <div class='film-title'>Karantina</div>
-            </a>
-        </div>
-        
+    <div class="film-container" id="filmContainer">
     </div>
+
+    <script>
+        // 1. Sanal Veritabanı (Filmler Listesi)
+        const filmler = [
+            { id: 1, ad: "Esaretin Bedeli", poster: "https://upload.wikimedia.org/wikipedia/tr/e/e6/Esaretin-bedeli.jpg" },
+            { id: 2, ad: "Başlangıç", poster: "https://upload.wikimedia.org/wikipedia/tr/9/94/Ba%C5%9Flang%C4%B1%C3%A7.jpg" },
+            { id: 3, ad: "Karantina", poster: "https://upload.wikimedia.org/wikipedia/en/b/bd/Quarantineposter.jpg" },
+            { id: 4, ad: "Kara Şövalye", poster: "https://upload.wikimedia.org/wikipedia/tr/4/4d/Kara_%C5%9E%C3%B6valye_TR_film_afi%C5%9Fi.jpg" },
+            { id: 5, ad: "Matrix", poster: "https://upload.wikimedia.org/wikipedia/tr/3/36/Matrix-film.jpg" },
+            { id: 6, ad: "Dövüş Kulübü", poster: "https://upload.wikimedia.org/wikipedia/tr/a/ab/D%C3%B6v%C3%BC%C5%9F_Kul%C3%BCb%C3%BC_film_afi%C5%9Fi.jpg" },
+            { id: 7, ad: "Hızlı ve Öfkeli: Tokyo Yarışı", poster: "https://upload.wikimedia.org/wikipedia/en/4/4f/Poster_-_Fast_and_Furious_Tokyo_Drift.jpg" },
+            { id: 8, ad: "Sosyal Ağ", poster: "https://upload.wikimedia.org/wikipedia/tr/0/09/Sosyal_A%C4%9F_%28afi%C5%9F%29.jpg" },
+            { id: 9, ad: "Yenilmezler", poster: "https://upload.wikimedia.org/wikipedia/tr/f/f9/TheAvengers2012Poster.jpg" },
+            { id: 10, ad: "Yıldızlararası", poster: "https://upload.wikimedia.org/wikipedia/tr/b/bc/Interstellar_film_poster.jpg" }
+        ];
+
+        // 2. Arama ve Listeleme Mantığı
+        const container = document.getElementById('filmContainer');
+        const urlParams = new URLSearchParams(window.location.search);
+        const aramaKelimesi = urlParams.get('arama');
+
+        let gosterilecekFilmler = filmler;
+
+        // Eğer URL'de ?arama=... varsa filtreleme yap (PHP'deki WHERE filmAd LIKE mantığı)
+        if (aramaKelimesi) {
+            // Input'un içine aranan kelimeyi geri yazalım (UX iyileştirmesi)
+            document.getElementById('searchInput').value = aramaKelimesi;
+
+            // Türkçe karakter duyarlı lowercase çevrimi ve filtreleme
+            gosterilecekFilmler = filmler.filter(film => 
+                film.ad.toLocaleLowerCase('tr').includes(aramaKelimesi.toLocaleLowerCase('tr'))
+            );
+        }
+
+        // 3. Ekrana Yazdırma
+        if (gosterilecekFilmler.length > 0) {
+            container.innerHTML = ""; // Temizle
+            gosterilecekFilmler.forEach(film => {
+                const html = `
+                <div class='film-card'>
+                    <a href='filmDetay.html?id=${film.id}'>
+                        <img src='${film.poster}' alt='${film.ad}'>
+                        <div class='film-title'>${film.ad}</div>
+                    </a>    
+                </div>`;
+                container.innerHTML += html;
+            });
+        } else {
+            // Arama sonucu boşsa
+            container.innerHTML = "<p style='color:white'>Aradığınız film bulunamadı.</p>";
+        }
+
+    </script>
 
 </body>
 

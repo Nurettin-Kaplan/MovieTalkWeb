@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang = "tr">
+<html lang="tr">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel Girişi | Movie Talk</title>
 <link rel="stylesheet" href="panelGiris.css">
@@ -14,42 +15,58 @@
 </head>
 <body>
 
-<section id = "menu" >
-        <div id= "logo"><a href="index.html"><img src="img/MovıeTalk.png" alt="Movie Talk"></a></div>
+    <section id="menu">
+        <div id="logo"><a href="index.html"><img src="img/MovıeTalk.png" alt="Movie Talk"></a></div>
         <nav id="nav1">
             <a href="index.html"><i class="fas fa-home ikon"></i>Anasayfa</a>
             <a href="filmler.html"><i class="fa-solid fa-clapperboard ikon"></i>Filmler</a>
             <a href="kategoriler.html"><i class="fa-solid fa-filter ikon"></i>Kategoriler</a>
-            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i></i>Hakkımızda</a>
+            <a href="hakkimizda.html"><i class="fa-solid fa-circle-info ikon"></i>Hakkımızda</a>
             <a href="iletisim.html"><i class="fa-solid fa-address-book ikon"></i>İletişim</a>
-            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i></i>Admin Girişi</a>
+            <a href="panelGiris.html"><i class="fa-solid fa-user-tie ikon"></i>Admin Girişi</a>
         </nav>
         <nav id="nav2"></nav>
     </section>
 
 <section id="panelsection">
-<div class= "container">
-  <form style="max-width:500px;margin:auto">
+<div class="container">
+  <form id="loginForm" style="max-width:500px;margin:auto">
     <h2 id="baslik">Panel Girişi</h2>
     <div class="input-container">
       <i class="fa fa-user icon"></i>
-      <input class="input-field" type="text" placeholder="Kullanıcı Adı" name="kullaniciAdi">
+      <input class="input-field" type="text" placeholder="Kullanıcı Adı" name="kullaniciAdi" required>
     </div>
     
     <div class="input-container">
       <i class="fa fa-key icon"></i>
-      <input class="input-field" type="password" placeholder="Şifre" name="sifre">
+      <input class="input-field" type="password" placeholder="Şifre" name="sifre" required>
     </div>
 
-    <button type="button" class="btn">Giriş Yap</button>
+    <button type="submit" class="btn">Giriş Yap</button>
   </form>
 </div>
 </section>
 
-<div style="color:white">
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Sayfa yenilenmesini engelle
 
-</div>
+        // Form verilerini al
+        const kadi = document.querySelector('input[name="kullaniciAdi"]').value;
+        const sifre = document.querySelector('input[name="sifre"]').value;
 
+        // PHP'deki kontrolün aynısı
+        if (kadi === "admin" && sifre === "123456") {
+            // Oturumu tarayıcı hafızasında başlat
+            sessionStorage.setItem("user", "admin");
+            
+            // Yönlendirme (panel.php yerine panel.html'e gidecek)
+            window.location.href = "panel.html";
+        } else {
+            alert('Kullanıcı adı veya şifre yanlıştır.');
+        }
+    });
+</script>
 
 </body>
 </html>
